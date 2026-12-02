@@ -1,0 +1,126 @@
+/* Token Launch Radar — a dark instrument-panel theme, hand-set, no framework. */
+:root {
+  --bg: #0b1017;
+  --panel: #121a26;
+  --panel-2: #0e1622;
+  --line: #22314a;
+  --ink: #e8eef7;
+  --muted: #93a5bd;
+  --faint: #647b99;
+  --accent: #ffb454;
+  --accent-ink: #1a1206;
+  --good: #4ade80;
+  --mid: #facc15;
+  --watch: #94a3b8;
+  --bad: #f87171;
+  --mono: "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.topbar {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;
+  padding: 22px 28px 14px; border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #101827, var(--bg));
+}
+.brand { display: flex; gap: 14px; align-items: flex-start; }
+.brand-mark {
+  width: 38px; height: 38px; flex: none; border-radius: 50%;
+  border: 2px solid var(--accent); position: relative; margin-top: 4px;
+  background:
+    radial-gradient(circle at 50% 50%, var(--accent) 0 3px, transparent 4px),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 8px, rgba(255, 180, 84, .28) 8px 9px, transparent 9px 17px);
+}
+h1 { font-size: 24px; margin: 0; letter-spacing: .2px; }
+.tagline { margin: 2px 0 0; color: var(--muted); max-width: 640px; }
+.asof { color: var(--faint); font-family: var(--mono); font-size: 12px; text-align: right; white-space: nowrap; }
+.strip {
+  display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 28px 2px;
+}
+.chip {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 7px 12px; font-size: 13px; color: var(--muted);
+}
+.chip b { color: var(--ink); font-family: var(--mono); font-weight: 600; }
+.chip.warn b { color: var(--accent); }
+main { padding: 14px 28px 8px; max-width: 1440px; margin: 0 auto; }
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px 20px; margin: 12px 0 18px;
+}
+.panel-head { display: flex; justify-content: space-between; align-items: center; }
+.panel h2 { font-size: 16px; margin: 0 0 6px; }
+.panel p { color: var(--muted); margin: 6px 0; }
+.panel code, .formula { font-family: var(--mono); color: var(--accent); font-size: 13.5px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 28px; }
+table.mini { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.mini td, table.mini th { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+table.mini td.num, table.mini th.num { text-align: right; font-family: var(--mono); }
+.ghost {
+  background: none; border: 1px solid var(--line); color: var(--muted);
+  border-radius: 7px; padding: 5px 11px; cursor: pointer; font-size: 13px;
+}
+.ghost:hover { color: var(--ink); border-color: var(--faint); }
+.tabs { display: flex; gap: 8px; margin: 4px 0 14px; }
+.tab {
+  background: var(--panel-2); color: var(--muted); border: 1px solid var(--line);
+  padding: 8px 16px; border-radius: 9px 9px 0 0; cursor: pointer; font-size: 14.5px;
+}
+.tab.active { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); font-weight: 600; }
+.controls {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: end;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px;
+}
+.ctl { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: var(--faint); }
+.ctl.grow { flex: 1 1 200px; }
+.ctl.check { flex-direction: row; align-items: center; gap: 7px; padding-bottom: 8px; color: var(--muted); font-size: 13.5px; }
+input[type="search"], select {
+  background: var(--panel-2); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; font-size: 14px; min-width: 130px;
+}
+input[type="search"] { width: 100%; }
+input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+.count { color: var(--muted); font-size: 13.5px; margin: 13px 2px 9px; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th {
+  text-align: left; color: var(--faint); font-weight: 600; font-size: 12.5px;
+  text-transform: uppercase; letter-spacing: .5px; padding: 10px 12px;
+  border-bottom: 1px solid var(--line); background: var(--panel);
+}
+td { padding: 9px 12px; border-bottom: 1px solid #1a2639; vertical-align: top; }
+th.num, td.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+tbody tr.rowlink { cursor: pointer; }
+tbody tr.rowlink:hover { background: #16223a; }
+.pname { font-weight: 600; color: var(--ink); }
+.slug { color: var(--faint); font-family: var(--mono); font-size: 12px; }
+.badge {
+  display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 20px;
+  border: 1px solid var(--accent); color: var(--accent); margin-left: 7px; vertical-align: 1px;
+}
+.verdict { font-weight: 600; font-size: 13px; }
+.verdict.Farm { color: var(--good); }
+.verdict.Thin { color: var(--mid); }
+.verdict.Watch { color: var(--watch); }
+.pos { color: var(--good); } .neg { color: var(--bad); }
+.detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+.card h3 { margin: 0 0 10px; font-size: 15px; }
+.stat { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #1a2639; font-size: 14px; }
+.stat span { color: var(--muted); }
+.stat b { font-family: var(--mono); font-weight: 600; }
+ol.steps { margin: 0; padding-left: 20px; }
+ol.steps li { margin: 0 0 11px; color: #cfdaeb; }
+.big-value { font-size: 30px; font-family: var(--mono); color: var(--accent); font-weight: 700; }
+footer { padding: 18px 28px 30px; color: var(--faint); font-size: 13px; max-width: 1440px; margin: 0 auto; }
+@media (max-width: 760px) {
+  .topbar, main, footer { padding-left: 14px; padding-right: 14px; }
+  .strip { padding-left: 14px; padding-right: 14px; }
+  h1 { font-size: 20px; }
+}

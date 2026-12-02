@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tagline">Protocols that record no token yet, ranked by what a launch would be worth — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="asof" id="asof"></div>
+</header>
+
+<section class="strip" id="integrity" aria-label="Integrity strip"></section>
+
+<main>
+  <section class="panel" id="methodPanel">
+    <div class="panel-head">
+      <h2>How the value is derived</h2>
+      <button class="ghost" id="methodToggle" type="button">Hide method</button>
+    </div>
+    <div id="methodBody"></div>
+  </section>
+
+  <nav class="tabs" aria-label="Views">
+    <button class="tab active" id="tabBoard" type="button">Radar board</button>
+    <button class="tab" id="tabLive" type="button">Live tokens (set aside)</button>
+  </nav>
+
+  <section id="boardView">
+    <div class="controls" role="search">
+      <label class="ctl grow">Search
+        <input id="q" type="search" placeholder="Protocol name or slug">
+      </label>
+      <label class="ctl">Category
+        <select id="fCategory"></select>
+      </label>
+      <label class="ctl">Chain
+        <select id="fChain"></select>
+      </label>
+      <label class="ctl">Verdict
+        <select id="fVerdict">
+          <option value="">All verdicts</option>
+          <option>Farm</option>
+          <option>Thin</option>
+          <option>Watch</option>
+        </select>
+      </label>
+      <label class="ctl">Min TVL
+        <select id="fTvl">
+          <option value="0">Any TVL</option>
+          <option value="10000000">$10M+</option>
+          <option value="50000000">$50M+ (watchlist floor)</option>
+          <option value="250000000">$250M+</option>
+          <option value="1000000000">$1B+</option>
+        </select>
+      </label>
+      <label class="ctl check">
+        <input id="fWatch" type="checkbox"> Watchlist only
+      </label>
+      <label class="ctl">Sort by
+        <select id="fSort">
+          <option value="rank">Rank (implied value)</option>
+          <option value="tvl">TVL</option>
+          <option value="change">7d change</option>
+          <option value="odds">Launch odds</option>
+          <option value="age">Age (days tracked)</option>
+          <option value="multiple">Implied / TVL</option>
+        </select>
+      </label>
+    </div>
+    <p class="count" id="rowCount"></p>
+    <div class="tablewrap">
+      <table id="boardTable">
+        <thead><tr>
+          <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+          <th class="num">Odds</th><th class="num">Implied value</th><th>Verdict</th>
+        </tr></thead>
+        <tbody id="boardBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="liveView" hidden>
+    <p class="count">These protocols already record a token. They are never ranked with the pre-token board; the fitted model is trained on them, and their market caps below are the market's own figures, not model output.</p>
+    <div class="tablewrap">
+      <table id="liveTable">
+        <thead><tr>
+          <th>Protocol</th><th>Symbol</th><th>Category</th>
+          <th class="num">TVL</th><th class="num">Market cap</th><th class="num">Cap / TVL</th><th class="num">7d</th>
+        </tr></thead>
+        <tbody id="liveBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="detailView" hidden></section>
+</main>
+
+<footer>
+  <p>Implied values are this radar's own estimates, derived only from the sealed snapshot's figures; a protocol shown here records no token in that snapshot, which is a statement about the record, not proof that no token exists. Farm plans carry cost and time estimates, not financial advice.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
